@@ -88,23 +88,22 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h4>Focus area</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                I build clean frontend interfaces and responsive website layouts
+                while learning through practical projects and consistent
+                hands-on development.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">HTML</div>
+                <div className="what-tags">CSS</div>
                 <div className="what-tags">JavaScript</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                <div className="what-tags">Git</div>
+                <div className="what-tags">GitHub</div>
+                <div className="what-tags">VS Code</div>
+                <div className="what-tags">Responsive UI</div>
+                <div className="what-tags">Frontend Basics</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -128,22 +127,23 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DESIGN</h3>
-              <h4>Description</h4>
+              <h3>LEARN</h3>
+              <h4>Growth path</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                I am focused on improving problem-solving, writing better code,
+                and building stronger fundamentals in programming and web
+                development.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Blender</div>
-                <div className="what-tags">Zbrush</div>
-                <div className="what-tags">UI Design</div>
-                <div className="what-tags">Motion</div>
-                <div className="what-tags">Rigging</div>
-                <div className="what-tags">3D Animation</div>
-                <div className="what-tags">Character Design</div>
-                <div className="what-tags">Modelling</div>
+                <div className="what-tags">C</div>
+                <div className="what-tags">C++</div>
+                <div className="what-tags">Java</div>
+                <div className="what-tags">Python</div>
+                <div className="what-tags">Problem Solving</div>
+                <div className="what-tags">Quick Learner</div>
+                <div className="what-tags">Discipline</div>
+                <div className="what-tags">Consistency</div>
               </div>
               <div className="what-arrow"></div>
             </div>

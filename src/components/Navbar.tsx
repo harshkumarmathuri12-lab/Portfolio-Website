@@ -2,23 +2,51 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+gsap.registerPlugin(ScrollTrigger);
+
+type SmootherController = {
+  paused: (value: boolean) => void;
+  scrollTop: (value: number) => void;
+  scrollTo: (
+    target: string | number | Element | null,
+    smooth?: boolean,
+    position?: string
+  ) => void;
+};
+
+const createSmoother = (): SmootherController => ({
+  paused(value: boolean) {
+    document.body.style.overflowY = value ? "hidden" : "auto";
+  },
+  scrollTop(value: number) {
+    window.scrollTo({ top: value, behavior: "auto" });
+  },
+  scrollTo(
+    target: string | number | Element | null,
+    smooth = true,
+    _position?: string
+  ) {
+    if (typeof target === "number") {
+      window.scrollTo({ top: target, behavior: smooth ? "smooth" : "auto" });
+      return;
+    }
+
+    const element =
+      typeof target === "string" ? document.querySelector(target) : target;
+
+    if (element instanceof Element) {
+      element.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+    }
+  },
+});
+
+export let smoother: SmootherController = createSmoother();
 
 const Navbar = () => {
   useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+    smoother = createSmoother();
 
     smoother.scrollTop(0);
     smoother.paused(true);
@@ -35,22 +63,19 @@ const Navbar = () => {
         }
       });
     });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
   }, []);
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          HARSH
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:harshkumarmathuri12@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          harshkumarmathuri12@gmail.com
         </a>
         <ul>
           <li>
